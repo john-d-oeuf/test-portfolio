@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>David Gosset — Designer graphique</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --c-dark:    #111111;
+      --c-gray:    #C6C3BC;
+      --c-purple:  #8B2DE0;
+      --c-text:    #F0EDE6;
+      --c-black:   #000000;
+      --f-display: 'Syne', sans-serif;
+      --f-body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      background: var(--c-dark);
+      color: var(--c-text);
+      font-family: var(--f-body);
+      overflow-x: hidden;
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--c-dark);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      padding: clamp(32px, 4vw, 60px);
+      overflow: hidden;
+    }
+
+    .hero__logo {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      will-change: transform;
+    }
+
+    .logo-name {
+      display: block;
+      font-family: var(--f-display);
+      font-weight: 800;
+      font-size: clamp(28px, 3.5vw, 52px);
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: var(--c-text);
+    }
+
+    .logo-subtitle {
+      display: block;
+      font-family: var(--f-body);
+      font-weight: 300;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      color: rgba(240, 237, 230, 0.5);
+    }
+
+    .hero__tagline {
+      display: flex;
+      align-items: center;
+      min-height: 100vh;
+      will-change: transform;
+    }
+
+    .hero__tagline p {
+      font-family: var(--f-display);
+      font-weight: 400;
+      font-size: clamp(20px, 2.2vw, 34px);
+      line-height: 1.4;
+      text-align: right;
+      color: var(--c-text);
+    }
+
+    /* WORKS */
+    .works {
+      background: var(--c-gray);
+      padding: clamp(40px, 5vw, 80px) clamp(32px, 5vw, 80px);
+      overflow: hidden;
+    }
+
+    .works__title {
+      font-family: var(--f-display);
+      font-weight: 800;
+      font-size: clamp(28px, 3vw, 46px);
+      color: var(--c-dark);
+      margin-bottom: clamp(28px, 3vw, 48px);
+    }
+
+    .works__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .works__item {
+      aspect-ratio: 4 / 3;
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+      will-change: transform, opacity;
+    }
+
+    .works__item--1 { background: #EDE9E0; }
+    .works__item--2 { background: #DCE8F0; }
+    .works__item--3 { background: #EDE4DD; }
+
+    .thumb {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 10px;
+      gap: 6px;
+    }
+
+    .thumb__nav      { height: 8px; border-radius: 2px; background: rgba(0,0,0,0.12); width: 55%; }
+    .thumb__hero-img { flex: 1; border-radius: 2px; background: rgba(0,0,0,0.08); }
+    .thumb__line     { height: 4px; border-radius: 2px; background: rgba(0,0,0,0.09); }
+
+    .works__item--cta {
+      background: var(--c-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(24px, 3vw, 48px);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.35s ease;
+    }
+
+    .works__item--cta:hover { background: #1e1e1e; }
+
+    .cta-label {
+      font-family: var(--f-display);
+      font-weight: 800;
+      font-size: clamp(22px, 3vw, 46px);
+      line-height: 1.05;
+      color: var(--c-purple);
+      display: block;
+    }
+
+    .cta-arrow {
+      display: inline-block;
+      font-size: clamp(36px, 4.5vw, 68px);
+      color: var(--c-purple);
+      margin-top: 16px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .works__item--cta:hover .cta-arrow { transform: translateX(8px); }
+
+    /* FOOTER */
+    .footer {
+      background: var(--c-purple);
+      height: clamp(100px, 13vw, 210px);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      padding-top: clamp(8px, 1.5vw, 24px);
+      padding-left: clamp(20px, 3.5vw, 60px);
+    }
+
+    .footer__cta {
+      display: block;
+      font-family: var(--f-display);
+      font-weight: 800;
+      font-size: clamp(80px, 15vw, 230px);
+      line-height: 0.9;
+      color: var(--c-black);
+      white-space: nowrap;
+      text-decoration: none;
+      transition: letter-spacing 0.4s ease;
+    }
+
+    .footer__cta:hover { letter-spacing: -0.02em; }
+  </style>
+</head>
+
+<body>
+
+  <section class="hero">
+    <div class="hero__logo" id="js-logo">
+      <span class="logo-name">david<br>gosset.</span>
+      <span class="logo-subtitle">Designer graphique</span>
+    </div>
+    <div class="hero__tagline" id="js-tagline">
+      <p>Mon objectif est de vous accompagner dans la mise en place de votre identité graphique &amp; dans votre présence sur internet.</p>
+    </div>
+  </section>
+
+  <section class="works">
+    <h2 class="works__title">Sites internet</h2>
+    <div class="works__grid">
+
+      <div class="works__item works__item--1 js-slide-left">
+        <div class="thumb">
+          <div class="thumb__nav"></div>
+          <div class="thumb__hero-img"></div>
+          <div class="thumb__line" style="width:75%"></div>
+          <div class="thumb__line" style="width:50%"></div>
+        </div>
+      </div>
+
+      <div class="works__item works__item--2 js-slide-right">
+        <div class="thumb">
+          <div class="thumb__nav" style="background:rgba(0,80,140,0.2)"></div>
+          <div class="thumb__hero-img"></div>
+          <div class="thumb__line" style="width:65%"></div>
+        </div>
+      </div>
+
+      <div class="works__item works__item--3 js-slide-left">
+        <div class="thumb">
+          <div class="thumb__nav" style="background:rgba(160,40,20,0.2)"></div>
+          <div class="thumb__hero-img"></div>
+          <div class="thumb__line" style="width:80%"></div>
+          <div class="thumb__line" style="width:40%"></div>
+        </div>
+      </div>
+
+      <a href="#contact" class="works__item works__item--cta js-slide-right">
+        <span class="cta-label">Voir<br>toutes<br>les<br>références</span>
+        <span class="cta-arrow">&#8594;</span>
+      </a>
+
+    </div>
+  </section>
+
+  <footer class="footer" id="contact">
+    <a href="mailto:hello@davidgosset.fr" class="footer__cta">CONTACTEZ MOI</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    /*
+      ORDRE CRITIQUE :
+      1. registerPlugin  — avant tout
+      2. Lenis init
+      3. GSAP ticker     — Lenis rafraichi chaque frame via GSAP
+      4. lenis.on scroll — ScrollTrigger recalcule ses positions au scroll Lenis
+      5. animations
+      6. refresh()       — recalcul final quand fonts + layout sont stables
+    */
+
+    /* 1 */
+    gsap.registerPlugin(ScrollTrigger);
+
+    /* 2 */
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    });
+
+    /* 3 */
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    /* 4 */
+    lenis.on('scroll', () => ScrollTrigger.update());
+
+    /* 5a — Parallax hero */
+    gsap.to('#js-logo', {
+      y: -140,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1,
+      }
+    });
+
+    gsap.to('#js-tagline', {
+      y: -60,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.hero',
+        start: 'top top',
+        end: 'bottom top',
+        scrub: 1,
+      }
+    });
+
+    /* 5b — Slide-in vignettes */
+    gsap.utils.toArray('.js-slide-left').forEach(el => {
+      gsap.from(el, {
+        x: -120,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 90%',
+          toggleActions: 'play none none none',
+        }
+      });
+    });
+
+    gsap.utils.toArray('.js-slide-right').forEach(el => {
+      gsap.from(el, {
+        x: 120,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 90%',
+          toggleActions: 'play none none none',
+        }
+      });
+    });
+
+    /* 6 */
+    window.addEventListener('load', () => ScrollTrigger.refresh());
+  </script>
+
+</body>
+</html>
