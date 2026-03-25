@@ -164,6 +164,171 @@
 
     .works__item--cta:hover .cta-arrow { transform: translateX(8px); }
 
+    /* CASE STUDY */
+    .case-study {
+      background: var(--c-dark);
+      padding: clamp(60px, 8vw, 120px) clamp(32px, 5vw, 80px);
+      overflow: hidden;
+    }
+
+    .case-study__header {
+      display: flex;
+      align-items: baseline;
+      gap: 20px;
+      margin-bottom: clamp(40px, 5vw, 72px);
+    }
+
+    .case-study__title {
+      font-family: var(--f-display);
+      font-weight: 800;
+      font-size: clamp(28px, 3vw, 46px);
+      color: var(--c-text);
+    }
+
+    .case-study__tag {
+      font-family: var(--f-body);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--c-purple);
+      border: 1px solid var(--c-purple);
+      border-radius: 2px;
+      padding: 3px 10px;
+      text-transform: uppercase;
+    }
+
+    .case-study__card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .case-study__visual {
+      background: #1A1A2E;
+      aspect-ratio: 4 / 3;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cs-mockup {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 10px;
+    }
+
+    .cs-mockup__bar {
+      height: 10px;
+      border-radius: 3px;
+      background: rgba(139, 45, 224, 0.35);
+      width: 40%;
+    }
+
+    .cs-mockup__hero {
+      flex: 1;
+      border-radius: 3px;
+      background: rgba(139, 45, 224, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cs-mockup__hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 100%; height: 60%;
+      background: linear-gradient(to top, rgba(139, 45, 224, 0.25), transparent);
+    }
+
+    .cs-mockup__row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .cs-mockup__block {
+      height: 32px;
+      border-radius: 2px;
+      background: rgba(139, 45, 224, 0.2);
+      flex: 1;
+    }
+
+    .cs-mockup__block--sm {
+      height: 5px;
+      border-radius: 2px;
+      background: rgba(240, 237, 230, 0.08);
+    }
+
+    .case-study__content {
+      background: #161616;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: clamp(32px, 4vw, 64px);
+      gap: 28px;
+    }
+
+    .case-study__kicker {
+      font-family: var(--f-body);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--c-purple);
+      text-transform: uppercase;
+    }
+
+    .case-study__name {
+      font-family: var(--f-display);
+      font-weight: 800;
+      font-size: clamp(22px, 2.5vw, 38px);
+      line-height: 1.1;
+      color: var(--c-text);
+    }
+
+    .case-study__desc {
+      font-family: var(--f-body);
+      font-weight: 300;
+      font-size: clamp(14px, 1.2vw, 16px);
+      line-height: 1.7;
+      color: rgba(240, 237, 230, 0.6);
+    }
+
+    .case-study__pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-family: var(--f-body);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 2px;
+      background: rgba(240, 237, 230, 0.06);
+      color: rgba(240, 237, 230, 0.55);
+      text-transform: uppercase;
+    }
+
+    .case-study__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--f-display);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      color: var(--c-purple);
+      text-decoration: none;
+      transition: gap 0.3s ease;
+    }
+
+    .case-study__link:hover { gap: 18px; }
+
+    .case-study__link span { font-size: 20px; line-height: 1; }
+
     /* FOOTER */
     .footer {
       background: var(--c-purple);
@@ -238,6 +403,45 @@
         <span class="cta-arrow">&#8594;</span>
       </a>
 
+    </div>
+  </section>
+
+  <section class="case-study">
+    <div class="case-study__header">
+      <h2 class="case-study__title">Case Study</h2>
+      <span class="case-study__tag">à la une</span>
+    </div>
+
+    <div class="case-study__card" id="js-cs-card">
+      <div class="case-study__visual" id="js-cs-visual">
+        <div class="cs-mockup">
+          <div class="cs-mockup__bar"></div>
+          <div class="cs-mockup__hero"></div>
+          <div class="cs-mockup__row">
+            <div class="cs-mockup__block"></div>
+            <div class="cs-mockup__block" style="flex:0.6"></div>
+          </div>
+          <div class="cs-mockup__block--sm" style="width:70%"></div>
+          <div class="cs-mockup__block--sm" style="width:45%"></div>
+        </div>
+      </div>
+
+      <div class="case-study__content" id="js-cs-content">
+        <p class="case-study__kicker">Identité visuelle &amp; Web</p>
+        <h3 class="case-study__name">Refonte complète<br>pour Atelier Moreau</h3>
+        <p class="case-study__desc">
+          De la stratégie de marque à la mise en ligne : création du logo, système typographique, charte couleurs et développement du site vitrine. Un projet de A à Z mené en 6 semaines.
+        </p>
+        <div class="case-study__pills">
+          <span class="pill">Branding</span>
+          <span class="pill">UI Design</span>
+          <span class="pill">Webflow</span>
+          <span class="pill">Motion</span>
+        </div>
+        <a href="#" class="case-study__link">
+          Lire l'étude <span>&#8594;</span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -326,6 +530,31 @@
           toggleActions: 'play none none none',
         }
       });
+    });
+
+    /* 5c — Case study reveal */
+    gsap.from('#js-cs-visual', {
+      x: -80,
+      opacity: 0,
+      duration: 1.1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#js-cs-card',
+        start: 'top 85%',
+        toggleActions: 'play none none none',
+      }
+    });
+
+    gsap.from('#js-cs-content', {
+      x: 80,
+      opacity: 0,
+      duration: 1.1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '#js-cs-card',
+        start: 'top 85%',
+        toggleActions: 'play none none none',
+      }
     });
 
     /* 6 */
